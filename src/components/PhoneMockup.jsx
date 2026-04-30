@@ -1,9 +1,14 @@
+import { motion, AnimatePresence } from 'framer-motion'
 import { MapPin, Search, CreditCard, Star, Shield, Send } from 'lucide-react'
 
 /**
  * Generic transport-app phone mockup.
  * variant = "ios" | "android"
  * screen = "map" | "request" | "tariffs" | "history" | "login" | "driver"
+ *
+ * Smooth crossfade between screens when `screen` changes (driven by scroll
+ * or tabs). The Screen layer is absolutely positioned so multiple screens
+ * can stack briefly during the transition without breaking layout.
  */
 export default function PhoneMockup({ variant = 'ios', screen = 'map', className = '', brand = 'Tu Marca' }) {
   const isIOS = variant === 'ios'
@@ -15,13 +20,29 @@ export default function PhoneMockup({ variant = 'ios', screen = 'map', className
         <div className="absolute -left-0.5 top-40 h-16 w-1 rounded-r-sm bg-zinc-700" />
 
         <div className="relative h-full w-full overflow-hidden rounded-[36px] bg-wb-deep">
+          {/* Animated screen layer (crossfade on screen change) */}
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={screen}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.45, ease: 'easeInOut' }}
+              className="absolute inset-0"
+            >
+              <Screen screen={screen} brand={brand} />
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Notch / punch hole (above screen) */}
           {isIOS ? (
             <div className="absolute left-1/2 top-2 z-20 h-6 w-24 -translate-x-1/2 rounded-full bg-black" />
           ) : (
             <div className="absolute left-1/2 top-3 z-20 h-3 w-3 -translate-x-1/2 rounded-full bg-black" />
           )}
 
-          <div className="relative z-10 flex items-center justify-between px-5 pt-3 text-[10px] text-wb-cream/80">
+          {/* Status bar (renders above screen via z-30) */}
+          <div className="relative z-30 flex items-center justify-between px-5 pt-3 text-[10px] text-wb-cream/80">
             <span>{isIOS ? '9:41' : '12:30'}</span>
             <span className="flex gap-1">
               <span>●●●●</span>
@@ -29,8 +50,6 @@ export default function PhoneMockup({ variant = 'ios', screen = 'map', className
               <span>▮▮</span>
             </span>
           </div>
-
-          <Screen screen={screen} brand={brand} />
         </div>
       </div>
 

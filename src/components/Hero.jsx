@@ -1,5 +1,5 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { useRef } from 'react'
+import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion'
+import { useRef, useState } from 'react'
 import { Rocket, Clock, Smartphone, Layers, ArrowRight, Play } from 'lucide-react'
 import PhoneMockup from './PhoneMockup.jsx'
 
@@ -10,11 +10,34 @@ const badges = [
   { icon: Layers,     label: 'White-label total' }
 ]
 
+// Two parallel cycles — offset so the two phones always show different screens.
+const iosCycle     = ['map',     'request', 'tariffs', 'history', 'driver',  'login']
+const androidCycle = ['request', 'tariffs', 'history', 'driver',  'login',   'map']
+
 export default function Hero() {
   const ref = useRef(null)
+  // Track scroll progress as the hero passes by — same MotionValue drives
+  // both the parallax y-offsets AND the cycling of the phone screens.
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+
   const y1 = useTransform(scrollYProgress, [0, 1], [0, -80])
   const y2 = useTransform(scrollYProgress, [0, 1], [0, -140])
+
+  // Cycle the 6 screens across the visible hero scroll (~one screen change
+  // every ~17vh of scroll). The two phones stay one step apart.
+  const [iosScreen,     setIosScreen]     = useState(iosCycle[0])
+  const [androidScreen, setAndroidScreen] = useState(androidCycle[0])
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    const idx = Math.min(
+      Math.max(Math.floor(latest * iosCycle.length), 0),
+      iosCycle.length - 1
+    )
+    const next        = iosCycle[idx]
+    const nextAndroid = androidCycle[idx]
+    setIosScreen((prev)     => (prev === next        ? prev : next))
+    setAndroidScreen((prev) => (prev === nextAndroid ? prev : nextAndroid))
+  })
 
   return (
     <section id="top" ref={ref} className="relative min-h-screen flex items-center pt-28 pb-12 overflow-hidden">
@@ -82,7 +105,7 @@ export default function Hero() {
               transition={{ duration: 0.9, delay: 0.2 }}
               className="absolute left-0 top-10 z-10"
             >
-              <PhoneMockup variant="android" screen="request" brand="Tu Marca" />
+              <PhoneMockup variant="android" screen={androidScreen} brand="Tu Marca" />
             </motion.div>
 
             <motion.div
@@ -92,7 +115,7 @@ export default function Hero() {
               transition={{ duration: 0.9, delay: 0.4 }}
               className="absolute right-0 top-0 z-20"
             >
-              <PhoneMockup variant="ios" screen="map" brand="Tu Marca" />
+              <PhoneMockup variant="ios" screen={iosScreen} brand="Tu Marca" />
             </motion.div>
 
             <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 h-20 w-64 rounded-full bg-wb-primary/40 blur-3xl" />
