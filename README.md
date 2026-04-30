@@ -52,7 +52,7 @@ apptransporte-pitch/
         ├── UserFlow.jsx     # Timeline horizontal de 5 pasos
         ├── AdminPanel.jsx   # Dashboard admin + app conductor
         ├── WhiteLabel.jsx   # Customización: logo, paleta, idioma, monedas, reglas
-        ├── Pricing.jsx      # 3 planes (Starter $2,500 · Pro $4,900 · Enterprise)
+        ├── Pricing.jsx      # Plan único $1,850 + mantenimiento $350/mes
         ├── Roadmap.jsx      # 6 semanas: Diseño → Desarrollo → Beta → Publicación
         ├── Metrics.jsx      # Metas objetivo (no testimonios) con CountUp
         ├── CTA.jsx          # Bloque final con WhatsApp + email + agendar
