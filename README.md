@@ -14,7 +14,7 @@ Esta landing está pensada para presentarse a múltiples prospectos. **Web-label
 - **TailwindCSS 3** con paleta custom `wb.*` (indigo / cyan / lavender / amber)
 - **Framer Motion** para animaciones (scroll, stagger, parallax)
 - **Lucide React** para todos los iconos
-- Dark mode por defecto, glassmorphism, glow indigo + cyan
+- **Tema claro** con cards blancos, sombras sutiles y acentos vibrantes
 
 ## Instalación
 
@@ -62,17 +62,32 @@ apptransporte-pitch/
         └── Divider.jsx      # Divider SVG entre secciones
 ```
 
-## Paleta
+## Paleta (light theme)
 
 ```js
 wb: {
+  // Acentos
   primary:  '#6366F1',  // indigo (marca principal)
-  electric: '#06B6D4',  // cyan (acentos)
-  glow:     '#A78BFA',  // lavender (highlights)
-  amber:    '#F59E0B',  // CTA cálido
-  deep:     '#0B1124',  // fondo principal
-  dark:     '#1A2238',  // fondos secundarios
-  cream:    '#F8FAFC'   // texto
+  electric: '#0891B2',  // cyan-700 (acentos)
+  glow:     '#7C3AED',  // violet-600 (highlights)
+  amber:    '#D97706',  // amber-600 (CTA cálido)
+
+  // Superficies (claras)
+  bg:       '#FAFAFA',  // fondo de página
+  surface:  '#FFFFFF',  // cards
+  alt:      '#F1F5F9',  // superficie alternativa
+
+  // Texto
+  text:     '#0F172A',  // texto principal (slate-900)
+  muted:    '#475569',  // texto secundario (slate-600)
+
+  // Bordes
+  border:   '#E2E8F0',  // slate-200
+
+  // Phone interior (siempre dark — UI móvil típica)
+  deep:     '#0B1124',
+  dark:     '#1A2238',
+  cream:    '#F8FAFC'
 }
 ```
 
@@ -84,7 +99,7 @@ Fuentes: **Space Grotesk** (display) e **Inter** (body), Google Fonts.
 2. Ajustar la paleta `wb.*` en [tailwind.config.js](tailwind.config.js).
 3. Editar mockups en [PhoneMockup.jsx](src/components/PhoneMockup.jsx) (la prop `brand` ya está expuesta).
 4. Adaptar verticales en [Verticals.jsx](src/components/Verticals.jsx) si el cliente atiende un nicho específico.
-5. Actualizar precios en [Pricing.jsx](src/components/Pricing.jsx) según alcance.
+5. Actualizar precios en [Pricing.jsx](src/components/Pricing.jsx) según alcance — actualmente **$1,850 USD pago único + $350 USD/mes** de mantenimiento.
 
 ## Accesibilidad
 

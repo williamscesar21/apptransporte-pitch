@@ -27,15 +27,15 @@ function Metric({ value, suffix, prefix, label, icon: Icon, decimals, start }) {
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="glass-card p-8 text-center"
+      className="card p-8 text-center"
     >
-      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-wb-primary/15 ring-1 ring-wb-primary/40">
-        <Icon className="h-7 w-7 text-wb-glow" />
+      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-wb-primary/10 ring-1 ring-wb-primary/30">
+        <Icon className="h-7 w-7 text-wb-primary" />
       </div>
       <p className="mt-5 font-display text-5xl md:text-6xl font-bold gradient-text">
         {prefix}{displayed}{suffix}
       </p>
-      <p className="mt-3 text-sm text-wb-cream/70">{label}</p>
+      <p className="mt-3 text-sm text-wb-muted">{label}</p>
     </motion.div>
   )
 }
@@ -54,10 +54,10 @@ export default function Metrics() {
           className="max-w-3xl"
         >
           <span className="text-xs font-semibold uppercase tracking-[0.3em] text-wb-glow">Metas tipicas</span>
-          <h2 className="mt-3 font-display text-4xl md:text-5xl font-bold tracking-tight">
+          <h2 className="mt-3 font-display text-4xl md:text-5xl font-bold tracking-tight text-wb-text">
             Lo que <span className="gradient-text">queremos lograr</span> contigo
           </h2>
-          <p className="mt-4 text-wb-cream/70 text-lg">
+          <p className="mt-4 text-wb-muted text-lg">
             Metas conservadoras para los primeros 6 meses post-lanzamiento. No son promesas
             cerradas: son objetivos que definimos juntos y se miden con el panel administrador.
           </p>
@@ -69,8 +69,8 @@ export default function Metrics() {
           <Metric icon={Star}       value={4.5} decimals={1} suffix="★" label="Calificacion minima objetivo de usuarios" start={inView} />
         </div>
 
-        <div className="mt-8 rounded-2xl bg-wb-primary/5 p-5 ring-1 ring-wb-primary/20 text-center">
-          <p className="text-sm text-wb-cream/70">
+        <div className="mt-8 rounded-2xl bg-wb-primary/5 p-5 ring-1 ring-wb-primary/15 text-center">
+          <p className="text-sm text-wb-muted">
             Cifras objetivo, no testimonios. Se ajustan en el contrato segun la meta que definamos juntos.
           </p>
         </div>

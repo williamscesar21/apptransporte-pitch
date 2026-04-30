@@ -1,64 +1,28 @@
 import { motion } from 'framer-motion'
-import { Check, Zap, Rocket, Crown, ArrowRight } from 'lucide-react'
+import { Check, Crown, ArrowRight, Sparkles, Wrench, Server, ShieldCheck, RefreshCw } from 'lucide-react'
 
-const plans = [
-  {
-    id: 'starter',
-    icon: Zap,
-    name: 'Starter',
-    tag: 'Para arrancar',
-    price: '$2,500',
-    unit: 'pago unico',
-    accent: 'border-white/10',
-    features: [
-      'App iOS + Android (nativa)',
-      'Login, mapa y solicitud de viaje',
-      'Tarifas configurables',
-      'Pagos: efectivo + 1 metodo digital',
-      'Publicacion en App Store + Play',
-      'Personalizacion de marca basica',
-      '3 meses de soporte'
-    ]
-  },
-  {
-    id: 'pro',
-    icon: Rocket,
-    name: 'Pro',
-    tag: 'El mas popular',
-    price: '$4,900',
-    unit: 'pago unico',
-    accent: 'ring-2 ring-wb-primary shadow-glow scale-[1.02]',
-    highlighted: true,
-    features: [
-      'Todo lo del plan Starter',
-      'Panel admin web + app conductor',
-      'Multiples metodos de pago digitales',
-      'Rating bidireccional + boton SOS',
-      'Notificaciones push personalizadas',
-      'Multi-idioma y multi-moneda',
-      'Analytics y reportes',
-      '6 meses de soporte'
-    ]
-  },
-  {
-    id: 'enterprise',
-    icon: Crown,
-    name: 'Enterprise',
-    tag: 'Para escalar',
-    price: 'A medida',
-    unit: 'cotizar segun alcance',
-    accent: 'border-wb-amber/40',
-    features: [
-      'Todo lo del plan Pro',
-      'Programa de referidos y cupones',
-      'Tarifas dinamicas y zonas avanzadas',
-      'Integraciones con tu ERP/CRM',
-      'Multi-ciudad y multi-empresa',
-      'Dashboard BI completo',
-      'SLA dedicado · Soporte prioritario',
-      '12 meses de soporte y mejoras'
-    ]
-  }
+const setupFeatures = [
+  'App nativa iOS + Android (una sola base)',
+  'Login, mapa en vivo y solicitud de viaje',
+  'Tarifas configurables y rutas optimizadas',
+  'Pagos: efectivo, transferencias, billeteras y tarjetas',
+  'Panel administrador web con metricas en vivo',
+  'App dedicada para conductores afiliados',
+  'Notificaciones push personalizadas',
+  'Rating bidireccional + boton SOS',
+  'Programa de referidos y cupones',
+  'Multi-idioma y multi-moneda',
+  'Publicacion en App Store y Google Play',
+  'Diseno UI/UX 100% personalizado a tu marca',
+  'Capacitacion para tu equipo',
+  '1 mes de soporte post-lanzamiento incluido'
+]
+
+const maintenanceFeatures = [
+  { icon: Server,      text: 'Hosting y servidores en la nube' },
+  { icon: RefreshCw,   text: 'Actualizaciones de iOS/Android' },
+  { icon: ShieldCheck, text: 'Seguridad, backups y monitoreo 24/7' },
+  { icon: Wrench,      text: 'Soporte tecnico y correccion de bugs' }
 ]
 
 export default function Pricing() {
@@ -72,73 +36,126 @@ export default function Pricing() {
           className="max-w-3xl"
         >
           <span className="text-xs font-semibold uppercase tracking-[0.3em] text-wb-glow">Inversion</span>
-          <h2 className="mt-3 font-display text-4xl md:text-5xl font-bold tracking-tight">
-            Planes <span className="gradient-text">claros y honestos</span>
+          <h2 className="mt-3 font-display text-4xl md:text-5xl font-bold tracking-tight text-wb-text">
+            Una propuesta. <span className="gradient-text">Todo incluido.</span>
           </h2>
-          <p className="mt-4 text-wb-cream/70 text-lg">
-            Tres rutas para llevar tu operacion al movil. Todos incluyen diseno UI/UX,
-            desarrollo nativo, pruebas y publicacion en las tiendas oficiales.
+          <p className="mt-4 text-wb-muted text-lg">
+            Sin letras chicas, sin planes confusos, sin sorpresas. Un solo paquete con toda
+            la app, el panel administrador y el acompanamiento que tu operacion necesita
+            para salir al aire.
           </p>
         </motion.div>
 
-        <div className="mt-14 grid md:grid-cols-3 gap-5">
-          {plans.map((p, i) => (
-            <motion.article
-              key={p.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-              className={`relative rounded-2xl bg-wb-dark/60 backdrop-blur p-6 md:p-7 flex flex-col ${p.accent} ${!p.highlighted ? 'border border-white/10' : ''}`}
-            >
-              {p.highlighted && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-wb-primary px-4 py-1 text-xs font-bold uppercase tracking-widest text-wb-cream shadow-glow">
-                  Mas popular
-                </span>
-              )}
+        {/* Plan principal */}
+        <motion.article
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.7 }}
+          className="relative mt-14 mx-auto max-w-4xl rounded-3xl bg-white p-8 md:p-12 ring-2 ring-wb-primary shadow-glow-lg overflow-hidden"
+        >
+          <div className="pointer-events-none absolute -top-40 -right-40 h-80 w-80 rounded-full bg-wb-primary/15 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-wb-electric/15 blur-3xl" />
 
+          <div className="relative">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${p.highlighted ? 'bg-wb-primary text-wb-cream' : 'bg-wb-primary/15 text-wb-glow ring-1 ring-wb-primary/30'}`}>
-                  <p.icon className="h-6 w-6" />
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-wb-primary text-white shadow-glow">
+                  <Crown className="h-7 w-7" />
                 </div>
                 <div>
-                  <h3 className="font-display text-2xl font-bold text-wb-cream">{p.name}</h3>
-                  <p className="text-xs text-wb-cream/60">{p.tag}</p>
+                  <h3 className="font-display text-3xl font-bold text-wb-text">Plan Integral</h3>
+                  <p className="text-xs text-wb-muted uppercase tracking-widest">Todo incluido · Pago unico</p>
                 </div>
               </div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-wb-amber/15 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-wb-amber ring-1 ring-wb-amber/40">
+                <Sparkles className="h-3.5 w-3.5" />
+                Oferta de lanzamiento
+              </span>
+            </div>
 
-              <div className="mt-6">
-                <p className="font-display text-4xl font-bold text-wb-cream">{p.price}</p>
-                <p className="text-xs text-wb-cream/60">{p.unit}</p>
-              </div>
+            <div className="mt-8 flex items-end gap-3">
+              <p className="font-display text-7xl md:text-8xl font-bold gradient-text leading-none">$1,850</p>
+              <p className="pb-2 text-sm text-wb-muted">USD<br />pago unico</p>
+            </div>
 
-              <ul className="mt-6 space-y-3 flex-1">
-                {p.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm text-wb-cream/85">
-                    <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-wb-electric" />
-                    <span>{f}</span>
+            <ul className="mt-8 grid sm:grid-cols-2 gap-x-6 gap-y-3">
+              {setupFeatures.map((f) => (
+                <li key={f} className="flex items-start gap-2.5 text-sm text-wb-text">
+                  <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-wb-primary/15 ring-1 ring-wb-primary/40">
+                    <Check className="h-3 w-3 text-wb-primary" strokeWidth={3} />
+                  </div>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <a
+                href="https://wa.me/584121510662?text=Hola%20Web%20Bonding%2C%20quiero%20cerrar%20RideStack%20por%20%241%2C850%20%2B%20%24350%2Fmes."
+                target="_blank"
+                rel="noreferrer"
+                className="btn-amber flex-1 sm:flex-none"
+              >
+                Cerrar propuesta <ArrowRight className="h-4 w-4" />
+              </a>
+              <p className="text-xs text-wb-muted">
+                Entrega en 6 semanas · Contrato firmado con alcance y cronograma
+              </p>
+            </div>
+          </div>
+        </motion.article>
+
+        {/* Mantenimiento mensual */}
+        <motion.article
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="relative mt-6 mx-auto max-w-4xl rounded-3xl bg-gradient-to-br from-wb-electric/5 via-white to-wb-glow/5 p-8 md:p-10 ring-1 ring-wb-electric/40 shadow-card"
+        >
+          <div className="grid md:grid-cols-[auto_1fr_auto] gap-6 items-center">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-wb-electric text-white shadow-[0_8px_30px_rgba(8,145,178,0.35)]">
+              <Wrench className="h-7 w-7" />
+            </div>
+
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-wb-electric">Mantenimiento mensual</p>
+              <h3 className="mt-1 font-display text-2xl md:text-3xl font-bold text-wb-text">
+                Tu app siempre al dia
+              </h3>
+              <p className="mt-2 text-sm text-wb-muted max-w-xl">
+                Operacion, hosting, seguridad y mejoras continuas. Cubre todo lo necesario
+                para que tu app siga funcionando sin interrupciones, mes a mes.
+              </p>
+
+              <ul className="mt-5 grid sm:grid-cols-2 gap-2.5">
+                {maintenanceFeatures.map((m) => (
+                  <li key={m.text} className="flex items-start gap-2 text-sm text-wb-text">
+                    <m.icon className="mt-0.5 h-4 w-4 flex-shrink-0 text-wb-electric" />
+                    <span>{m.text}</span>
                   </li>
                 ))}
               </ul>
+            </div>
 
+            <div className="text-right md:text-center">
+              <p className="font-display text-5xl md:text-6xl font-bold text-wb-electric leading-none">$350</p>
+              <p className="mt-1 text-xs text-wb-muted uppercase tracking-widest">USD / mes</p>
               <a
-                href={`https://wa.me/584121510662?text=Hola%20Web%20Bonding%2C%20quiero%20cotizar%20el%20plan%20${p.name}%20de%20RideStack.`}
+                href="https://wa.me/584121510662?text=Hola%20Web%20Bonding%2C%20quiero%20detalles%20del%20mantenimiento%20mensual%20de%20%24350."
                 target="_blank"
                 rel="noreferrer"
-                className={`mt-7 inline-flex items-center justify-center gap-2 rounded-full py-3 font-semibold transition-all ${
-                  p.highlighted
-                    ? 'bg-wb-amber text-wb-deep shadow-[0_0_30px_rgba(245,158,11,0.5)] hover:shadow-[0_0_50px_rgba(245,158,11,0.7)] hover:scale-105'
-                    : 'border border-wb-primary/40 text-wb-glow hover:bg-wb-primary/10'
-                }`}
+                className="mt-4 inline-flex items-center gap-2 rounded-full border border-wb-electric/40 bg-white px-5 py-2 text-sm font-semibold text-wb-electric hover:bg-wb-electric/5 transition"
               >
-                Cotizar {p.name} <ArrowRight className="h-4 w-4" />
+                Mas info <ArrowRight className="h-3.5 w-3.5" />
               </a>
-            </motion.article>
-          ))}
-        </div>
+            </div>
+          </div>
+        </motion.article>
 
-        <p className="mt-8 text-center text-xs text-wb-cream/50">
-          Pago 50% al firmar contrato, 50% al publicar en tiendas. Contrato con alcance, entregables y cronograma detallado.
+        <p className="mt-8 text-center text-xs text-wb-muted">
+          Pago 50% al firmar contrato, 50% al publicar en tiendas. Mantenimiento mensual desde el primer mes post-lanzamiento.
         </p>
       </div>
     </section>

@@ -25,10 +25,10 @@ export default function Mockups() {
           className="max-w-3xl"
         >
           <span className="text-xs font-semibold uppercase tracking-[0.3em] text-wb-glow">El producto</span>
-          <h2 className="mt-3 font-display text-4xl md:text-5xl font-bold tracking-tight">
+          <h2 className="mt-3 font-display text-4xl md:text-5xl font-bold tracking-tight text-wb-text">
             Tu app, <span className="gradient-text">dos plataformas</span>
           </h2>
-          <p className="mt-4 text-wb-cream/70 text-lg">
+          <p className="mt-4 text-wb-muted text-lg">
             La misma experiencia, perfectamente nativa en iOS y Android. Navega por las
             pantallas clave que verian tus clientes y conductores.
           </p>
@@ -42,8 +42,8 @@ export default function Mockups() {
               aria-pressed={active === t.id}
               className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-all ${
                 active === t.id
-                  ? 'bg-wb-primary text-wb-cream font-semibold shadow-glow'
-                  : 'bg-wb-dark/60 text-wb-cream/80 ring-1 ring-white/10 hover:ring-wb-primary/50'
+                  ? 'bg-wb-primary text-white font-semibold shadow-glow'
+                  : 'bg-white text-wb-muted ring-1 ring-wb-border hover:ring-wb-primary/50 hover:text-wb-primary'
               }`}
             >
               <t.icon className="h-4 w-4" />

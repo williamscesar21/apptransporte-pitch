@@ -20,16 +20,16 @@ export default function UserFlow() {
           className="max-w-3xl"
         >
           <span className="text-xs font-semibold uppercase tracking-[0.3em] text-wb-glow">Flujo de usuario</span>
-          <h2 className="mt-3 font-display text-4xl md:text-5xl font-bold tracking-tight">
+          <h2 className="mt-3 font-display text-4xl md:text-5xl font-bold tracking-tight text-wb-text">
             5 pasos <span className="gradient-text">para un viaje perfecto</span>
           </h2>
-          <p className="mt-4 text-wb-cream/70 text-lg">
+          <p className="mt-4 text-wb-muted text-lg">
             Una experiencia simple, clara y rapida. Desde abrir la app hasta bajarse en destino.
           </p>
         </motion.div>
 
         <div className="mt-14 relative">
-          <div className="hidden md:block absolute left-0 right-0 top-10 h-px bg-gradient-to-r from-transparent via-wb-primary/60 to-transparent" />
+          <div className="hidden md:block absolute left-0 right-0 top-10 h-px bg-gradient-to-r from-transparent via-wb-primary/40 to-transparent" />
 
           <ol className="grid md:grid-cols-5 gap-5">
             {steps.map((s, i) => (
@@ -42,15 +42,15 @@ export default function UserFlow() {
                 className="relative flex flex-col items-center text-center"
               >
                 <div className="relative">
-                  <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-wb-deep ring-1 ring-wb-primary/40 shadow-glow-sm">
-                    <s.icon className="h-9 w-9 text-wb-glow" strokeWidth={1.8} />
+                  <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white ring-1 ring-wb-primary/40 shadow-card">
+                    <s.icon className="h-9 w-9 text-wb-primary" strokeWidth={1.8} />
                   </div>
-                  <span className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-wb-amber text-xs font-black text-wb-deep">
+                  <span className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-wb-amber text-xs font-black text-white shadow-amber">
                     {i + 1}
                   </span>
                 </div>
-                <h3 className="mt-5 font-display text-lg font-bold text-wb-cream">{s.title}</h3>
-                <p className="mt-2 text-sm text-wb-cream/70">{s.body}</p>
+                <h3 className="mt-5 font-display text-lg font-bold text-wb-text">{s.title}</h3>
+                <p className="mt-2 text-sm text-wb-muted">{s.body}</p>
               </motion.li>
             ))}
           </ol>

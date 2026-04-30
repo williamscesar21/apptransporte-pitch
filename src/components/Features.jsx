@@ -23,10 +23,10 @@ export default function Features() {
           className="max-w-3xl"
         >
           <span className="text-xs font-semibold uppercase tracking-[0.3em] text-wb-glow">Features</span>
-          <h2 className="mt-3 font-display text-4xl md:text-5xl font-bold tracking-tight">
+          <h2 className="mt-3 font-display text-4xl md:text-5xl font-bold tracking-tight text-wb-text">
             Todo lo que tu operacion <span className="gradient-text">necesita</span>
           </h2>
-          <p className="mt-4 text-wb-cream/70 text-lg">
+          <p className="mt-4 text-wb-muted text-lg">
             Un set completo de funcionalidades listo para competir con los grandes players,
             tropicalizado para mercados emergentes.
           </p>
@@ -40,15 +40,15 @@ export default function Features() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.5, delay: (i % 4) * 0.08 }}
-              className={`glass-card p-6 group relative overflow-hidden ${f.span || ''}`}
+              className={`card p-6 group relative overflow-hidden ${f.span || ''}`}
             >
-              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-wb-primary/10 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-wb-primary/8 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="relative">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-wb-primary/15 ring-1 ring-wb-primary/40">
-                  <f.icon className="h-6 w-6 text-wb-glow" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-wb-primary/10 ring-1 ring-wb-primary/25">
+                  <f.icon className="h-6 w-6 text-wb-primary" />
                 </div>
-                <h3 className="mt-5 font-display text-xl font-bold text-wb-cream">{f.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-wb-cream/70">{f.body}</p>
+                <h3 className="mt-5 font-display text-xl font-bold text-wb-text">{f.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-wb-muted">{f.body}</p>
               </div>
             </motion.article>
           ))}

@@ -15,11 +15,11 @@ import Divider from './components/Divider.jsx'
 
 export default function App() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-wb-deep text-wb-cream">
+    <div className="relative min-h-screen overflow-x-hidden bg-wb-bg text-wb-text">
+      {/* Ambient light decorations */}
       <div className="pointer-events-none fixed inset-0 -z-10">
-        <div className="absolute inset-0 bg-radial-dark" />
-        <div className="absolute inset-0 bg-grid-dots opacity-40" />
-        <div className="absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-wb-primary/15 blur-[120px]" />
+        <div className="absolute inset-0 bg-grid-dots opacity-50" />
+        <div className="absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-wb-primary/10 blur-[120px]" />
         <div className="absolute top-1/3 -right-40 h-[600px] w-[600px] rounded-full bg-wb-electric/10 blur-[140px]" />
         <div className="absolute bottom-0 left-1/3 h-[500px] w-[500px] rounded-full bg-wb-glow/10 blur-[140px]" />
       </div>

@@ -4,13 +4,13 @@ export default function Divider() {
       <svg
         viewBox="0 0 1440 100"
         preserveAspectRatio="none"
-        className="absolute inset-0 h-full w-full opacity-60"
+        className="absolute inset-0 h-full w-full opacity-70"
       >
         <defs>
           <linearGradient id="wbDiv" x1="0" x2="1">
             <stop offset="0%"   stopColor="#6366F1" stopOpacity="0" />
-            <stop offset="50%"  stopColor="#A78BFA" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#06B6D4" stopOpacity="0" />
+            <stop offset="50%"  stopColor="#7C3AED" stopOpacity="0.50" />
+            <stop offset="100%" stopColor="#0891B2" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path

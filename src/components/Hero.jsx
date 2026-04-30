@@ -18,8 +18,10 @@ export default function Hero() {
 
   return (
     <section id="top" ref={ref} className="relative min-h-screen flex items-center pt-28 pb-12 overflow-hidden">
+      {/* Mesh gradient backdrop */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-0 h-[600px] w-[800px] -translate-x-1/2 bg-mesh-indigo opacity-80" />
+        <div className="absolute inset-0 bg-mesh-light" />
+        <div className="absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-wb-primary/15 blur-[120px]" />
       </div>
 
       <Particles />
@@ -31,19 +33,19 @@ export default function Hero() {
           transition={{ duration: 0.7 }}
           className="lg:col-span-7"
         >
-          <span className="inline-flex items-center gap-2 rounded-full bg-wb-primary/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-wb-glow ring-1 ring-wb-primary/40">
-            <span className="h-2 w-2 rounded-full bg-wb-electric animate-pulse" />
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/80 backdrop-blur px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-wb-glow ring-1 ring-wb-primary/30 shadow-card">
+            <span className="h-2 w-2 rounded-full bg-wb-primary animate-pulse" />
             Producto Web Bonding · 2026
           </span>
 
-          <h1 className="mt-5 font-display text-5xl md:text-7xl font-bold tracking-tight leading-[1.05]">
+          <h1 className="mt-5 font-display text-5xl md:text-7xl font-bold tracking-tight leading-[1.05] text-wb-text">
             Lanza tu <span className="gradient-text">app de transporte</span>
             <br />
-            <span className="text-wb-cream">en 6 semanas.</span>
+            en 6 semanas.
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg text-wb-cream/75 leading-relaxed">
-            <strong className="text-wb-glow">RideStack</strong> es la plataforma llave en mano de
+          <p className="mt-6 max-w-xl text-lg text-wb-muted leading-relaxed">
+            <strong className="text-wb-primary">RideStack</strong> es la plataforma llave en mano de
             Web Bonding: app nativa iOS + Android, panel administrador y app de conductor —
             todo personalizable con tu marca. Lista para taxi, traslados, motorizados,
             mensajeria o delivery.
@@ -62,10 +64,10 @@ export default function Hero() {
             {badges.map(({ icon: Icon, label }) => (
               <li
                 key={label}
-                className="glass-card flex flex-col items-start gap-2 p-3"
+                className="card flex flex-col items-start gap-2 p-3"
               >
-                <Icon className="h-5 w-5 text-wb-glow" />
-                <span className="text-xs text-wb-cream/80">{label}</span>
+                <Icon className="h-5 w-5 text-wb-primary" />
+                <span className="text-xs text-wb-muted font-medium">{label}</span>
               </li>
             ))}
           </ul>
@@ -110,13 +112,13 @@ function Particles() {
         const left = (i * 53) % 100
         const top  = (i * 37) % 100
         const dur  = 5 + (i % 6)
-        const color = i % 2 === 0 ? 'bg-wb-glow/60' : 'bg-wb-electric/60'
+        const color = i % 2 === 0 ? 'bg-wb-glow/50' : 'bg-wb-primary/50'
         return (
           <motion.span
             key={i}
             className={`absolute rounded-full ${color}`}
             style={{ left: `${left}%`, top: `${top}%`, width: size, height: size }}
-            animate={{ y: [0, -30, 0], opacity: [0.2, 0.9, 0.2] }}
+            animate={{ y: [0, -30, 0], opacity: [0.2, 0.7, 0.2] }}
             transition={{ duration: dur, repeat: Infinity, delay: (i * 0.3) % 3 }}
           />
         )

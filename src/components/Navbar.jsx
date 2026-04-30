@@ -29,7 +29,7 @@ export default function Navbar() {
       transition={{ duration: 0.5 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'backdrop-blur-xl bg-wb-deep/75 border-b border-wb-primary/20 shadow-[0_4px_30px_rgba(0,0,0,0.4)]'
+          ? 'backdrop-blur-xl bg-white/85 border-b border-wb-border shadow-card'
           : 'bg-transparent'
       }`}
     >
@@ -43,7 +43,7 @@ export default function Navbar() {
             <li key={l.href}>
               <a
                 href={l.href}
-                className="text-sm text-wb-cream/80 hover:text-wb-glow transition-colors"
+                className="text-sm text-wb-muted hover:text-wb-primary transition-colors font-medium"
               >
                 {l.label}
               </a>
@@ -63,7 +63,7 @@ export default function Navbar() {
             Cotizar
           </a>
           <button
-            className="md:hidden rounded-lg p-2 text-wb-cream hover:bg-wb-primary/10"
+            className="md:hidden rounded-lg p-2 text-wb-text hover:bg-wb-alt"
             onClick={() => setOpen(!open)}
             aria-label={open ? 'Cerrar menu' : 'Abrir menu'}
             aria-expanded={open}
@@ -77,7 +77,7 @@ export default function Navbar() {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden border-t border-wb-primary/20 bg-wb-deep/95 backdrop-blur-xl"
+          className="md:hidden border-t border-wb-border bg-white/95 backdrop-blur-xl"
         >
           <ul className="section-container flex flex-col gap-1 py-3">
             {links.map((l) => (
@@ -85,7 +85,7 @@ export default function Navbar() {
                 <a
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-wb-cream/80 hover:bg-wb-primary/10 hover:text-wb-glow"
+                  className="block rounded-lg px-3 py-2.5 text-wb-muted hover:bg-wb-alt hover:text-wb-primary"
                 >
                   {l.label}
                 </a>
